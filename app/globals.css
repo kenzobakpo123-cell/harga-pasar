@@ -319,12 +319,27 @@ button:disabled {
   position: relative;
 }
 
-.hero-art svg {
+.hero-photo {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
   border: 1.5px solid var(--ink);
   box-shadow: 10px 10px 0 var(--mustard);
+}
+
+.photo-credit {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 10px;
+  text-align: right;
+}
+
+.photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .price-slip {
@@ -467,6 +482,15 @@ button:disabled {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--green);
+}
+
+.product-thumb {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+  padding: 5px;
+  background: #fff;
+  border: 1px solid var(--line);
 }
 
 .product-card strong {
@@ -990,6 +1014,69 @@ button:disabled {
   max-width: 620px;
   margin: 0;
   color: #4d4b43;
+}
+
+.market-photo-frame {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 4 / 3;
+  border: 1.5px solid var(--ink);
+  box-shadow: 8px 8px 0 var(--mustard);
+  overflow: hidden;
+}
+
+.market-photo-frame img {
+  object-fit: cover;
+}
+
+.market-photo-credit {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+.market-photo-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.source-line {
+  margin-top: 12px !important;
+  font-size: 12px !important;
+}
+
+.source-line a {
+  color: var(--accent-dark);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.product-detail-photo {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  width: 180px;
+}
+
+.product-detail-photo img {
+  width: 160px;
+  height: 160px;
+  object-fit: contain;
+  padding: 10px;
+  background: #fff;
+  border: 1px solid var(--line);
+}
+
+.product-detail-photo small {
+  color: var(--muted);
+  font-size: 10px;
+  text-align: center;
+}
+
+.product-detail-photo small a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .stat-grid {
@@ -1647,8 +1734,9 @@ button:disabled {
 }
 
 .about-art {
-  border: 1.5px solid var(--ink);
-  box-shadow: -8px 8px 0 var(--mustard);
+  border: 0;
+  box-shadow: none;
+  object-fit: cover;
 }
 
 .about-rules {

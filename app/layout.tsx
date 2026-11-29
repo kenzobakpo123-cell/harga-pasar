@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     template: "%s · HargaPasar",
   },
   description:
-    "Bandingkan harga beras, minyak, cabai, dan bahan lainnya di pasar Jakarta. Data dikirim warga, ditinjau, lalu dipakai bersama.",
+    "Bandingkan harga beras, minyak, cabai, dan bahan pokok lain di 54 pasar tradisional Semarang. Data awal dari SIHARPA Pemkot Semarang, ditambah laporan warga yang ditinjau.",
   applicationName: "HargaPasar",
   openGraph: {
     type: "website",

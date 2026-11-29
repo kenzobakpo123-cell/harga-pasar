@@ -2,7 +2,7 @@
 
 **Harga bahan pokok dari warga, untuk warga.**
 
-HargaPasar adalah situs perbandingan harga beras, minyak, cabai, telur, dan bahan lainnya di beberapa pasar Jakarta. Warga mengirim harga yang mereka lihat, admin meninjaunya, lalu data yang disetujui bisa dipakai siapa saja—tanpa harus login untuk membaca.
+HargaPasar adalah situs perbandingan harga beras, minyak, cabai, telur, dan bahan pokok lainnya di 54 pasar tradisional Kota Semarang. Daftar pasar dan harga awal berasal dari sumber resmi Pemkot Semarang; warga mengirim harga terbaru, admin meninjaunya, lalu data yang disetujui bisa dipakai siapa saja—tanpa harus login untuk membaca.
 
 - **Live:** https://harga-pasar.vercel.app
 - **Kode:** https://github.com/kenzobakpo123-cell/harga-pasar
@@ -44,7 +44,7 @@ npm run db:seed
 npm run dev
 ```
 
-Buka http://localhost:3000. Seed mengisi 6 pasar, 12 bahan, 288 harga terverifikasi, dan satu akun admin. Ganti `SEED_ADMIN_PASSWORD` sebelum menjalankan seed.
+Buka http://localhost:3000. Seed mengisi 54 pasar Semarang, 14 bahan, 28 titik harga resmi (terendah dan tertinggi per bahan), dan satu akun admin. Seed menghapus data lama sebelum mengisi, jadi jangan dijalankan pada database produksi yang sudah punya laporan warga yang ingin dipertahankan. Ganti `SEED_ADMIN_PASSWORD` sebelum menjalankan seed.
 
 ## Environment
 
@@ -91,6 +91,11 @@ prisma/          schema, migration, seed
 tests/           pengujian statistik dan validasi
 ```
 
-## Catatan data
+## Sumber data dan gambar
 
-Harga berasal dari laporan warga, bukan data resmi pemerintah dan bukan jaminan harga termurah. Satuan berbeda antarbahan, jadi angka hanya dibandingkan untuk bahan yang sama. Konfirmasi menandakan orang lain melihat harga itu masih berlaku, bukan bukti bahwa seluruh pasar memakai angka tersebut.
+- **Daftar pasar:** [Dinas Perdagangan Kota Semarang / SCYMARK](https://scymark.semarangkota.go.id/v18/konten.php?data=alamatpasar-tradisional-di-semarang&lang=in&lon=alamatpusat-belanja), 54 pasar tradisional. Alamat rinci melengkapi [Portal Data Jawa Tengah](https://data.jatengprov.go.id/dataset/daftar-pasar-dan-mall-kota-semarang) tahun 2023.
+- **Harga awal:** [SIHARPA Kota Semarang](https://siharpa.semarangkota.go.id/) per 27 November 2026, ditampilkan sebagai harga terendah dan tertinggi per komoditas. Bukan hasil survei langsung ke setiap lapak.
+- **Foto produk:** [Wikimedia Commons](https://commons.wikimedia.org/), satu foto per komoditas dari berkas yang benar-benar menunjukkan bahan tersebut. Penulis dan lisensi tiap foto tercantum di kolom `imageCredit` pada seed dan ditampilkan di halaman bahan.
+- **Foto pasar:** hanya foto yang benar-benar sesuai dan berlisensi jelas. Pasar Johar oleh Bahnfrend (CC BY-SA 4.0) dan Pasar Bulu oleh Midori (CC BY 3.0), keduanya dari Wikimedia Commons. Pasar tanpa foto yang terverifikasi sengaja tidak memakai ilustrasi.
+
+Satuan berbeda antarbahan, jadi angka hanya dibandingkan untuk bahan yang sama. Konfirmasi menandakan orang lain melihat harga itu masih berlaku, bukan bukti bahwa seluruh pasar memakai angka tersebut.

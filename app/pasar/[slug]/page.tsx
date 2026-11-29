@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -24,6 +25,9 @@ export default async function MarketPage({ params }: { params: Promise<{ slug: s
   const detail = await getMarketDetail(slug);
   if (!detail) notFound();
   const { market, prices } = detail;
+  const photoAlt = market.slug.startsWith("pasar-johar-")
+    ? "Kompleks Pasar Johar, Semarang"
+    : `Foto ${market.name}`;
 
   return (
     <div className="shell page-block detail-page">
@@ -37,9 +41,33 @@ export default async function MarketPage({ params }: { params: Promise<{ slug: s
         <div>
           <span className="eyebrow">{market.area}, {market.city}</span>
           <h1>{market.name}.</h1>
-          <p>{market.note ?? "Harga dikumpulkan dari laporan warga yang sudah ditinjau."}</p>
+          <p>
+            {market.note ??
+              "Belum ada titik harga resmi yang tercatat untuk pasar ini. Warga bisa mengirim harga terbaru."}
+          </p>
           {market.address ? <small className="muted-note">{market.address}</small> : null}
+          {market.sourceUrl ? (
+            <p className="source-line">
+              <a href={market.sourceUrl} target="_blank" rel="noreferrer">Sumber data pasar: {market.sourceName}</a>
+            </p>
+          ) : null}
         </div>
+        {market.imageUrl ? (
+          <div>
+            <div className="market-photo-frame">
+              <Image
+                src={market.imageUrl}
+                alt={photoAlt}
+                fill
+                sizes="(max-width: 800px) 100vw, 460px"
+              />
+            </div>
+            <div className="market-photo-credit">
+              Foto: {market.imageCredit}{" "}
+              {market.imageSourceUrl ? <a href={market.imageSourceUrl} target="_blank" rel="noreferrer">· sumber</a> : null}
+            </div>
+          </div>
+        ) : null}
         <Link href="/kirim-harga" className="button">Kirim harga dari sini →</Link>
       </div>
 

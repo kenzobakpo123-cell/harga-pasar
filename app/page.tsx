@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { MarketArt } from "@/components/market-art";
 import { categoryLabels } from "@/lib/labels";
 import { formatNumber, formatPrice, relativeTime } from "@/lib/format";
 import { getCatalog, getMarkets, getOverview, getProducts } from "@/lib/queries";
@@ -17,15 +17,16 @@ export default async function HomePage() {
       <section className="hero">
         <div className="shell hero-inner">
           <div className="hero-copy">
-            <span className="eyebrow">Data harga warga · Jakarta</span>
+            <span className="eyebrow">Data resmi + laporan warga · Semarang</span>
             <h1>
               Sebelum belanja,
               <br />
               <em>tahu dulu harganya.</em>
             </h1>
             <p>
-              HargaPasar mengumpulkan harga beras, minyak, cabai, dan bahan lain dari beberapa pasar.
-              Kamu bisa bandingkan, Kirim harga terbaru, dan lihat kapan terakhir dicek.
+              HargaPasar membandingkan harga beras, minyak, cabai, dan bahan pokok lain di 54 pasar
+              tradisional Kota Semarang. Angka awal berasal dari SIHARPA Pemkot Semarang; warga bisa
+              mengirim harga terbaru untuk ditinjau.
             </p>
             <form className="hero-search" action="/harga" method="get">
               <label htmlFor="q" className="sr-only">Cari bahan atau pasar</label>
@@ -41,11 +42,20 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="hero-art">
-            <MarketArt />
+            <Image
+              src="/images/markets/johar.jpg"
+              alt="Suasana Pasar Johar, Semarang"
+              width={960}
+              height={720}
+              className="hero-photo"
+            />
+            <span className="photo-credit">
+              Pasar Johar · <a href="https://commons.wikimedia.org/wiki/File:Pasar_Johar,_Semarang,_2025_(04).jpg" target="_blank" rel="noreferrer">Bahnfrend, CC BY-SA 4.0</a>
+            </span>
             <div className="price-slip">
-              <span>Harga rata-rata hari ini</span>
+              <span>Harga rata-rata terpantau</span>
               <strong>{overview.average ? formatPrice(overview.average) : "—"}</strong>
-              <small>per satuan, dari {formatNumber(overview.submissions)} laporan</small>
+              <small>dari {formatNumber(overview.submissions)} titik harga resmi</small>
             </div>
           </div>
         </div>
@@ -77,6 +87,9 @@ export default async function HomePage() {
             const cheapest = links.length ? Math.min(...links.map((item) => item.price)) : null;
             return (
               <Link href={`/bahan/${product.slug}`} className="product-card" key={product.id}>
+                {product.imageUrl ? (
+                  <Image src={product.imageUrl} alt={`Foto ${product.name}`} width={64} height={64} className="product-thumb" />
+                ) : null}
                 <span className="product-category">{categoryLabels[product.category]}</span>
                 <strong>{product.name}</strong>
                 <span className="product-price">{cheapest ? formatPrice(cheapest) : "Belum ada harga"}</span>
@@ -110,16 +123,16 @@ export default async function HomePage() {
         <div className="section-heading">
           <div>
             <span className="eyebrow">Pasar yang dipantau</span>
-            <h2>Enam pasar, satu daftar.</h2>
+            <h2>54 pasar, satu kota.</h2>
           </div>
           <Link href="/pasar" className="text-link">Lihat semua →</Link>
         </div>
         <div className="market-grid">
-          {markets.map((market) => (
+          {markets.slice(0, 12).map((market) => (
             <Link href={`/pasar/${market.slug}`} className="market-card" key={market.id}>
               <strong>{market.name}</strong>
               <span>{market.area}, {market.city}</span>
-              <small>{market._count.prices} harga tercatat · {market.note ?? "Navikasi dari pasar ke pasar."}</small>
+              <small>{market.address ?? market.note ?? "Alamat menunggu verifikasi"}</small>
             </Link>
           ))}
         </div>

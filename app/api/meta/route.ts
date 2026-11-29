@@ -10,6 +10,10 @@ export async function GET() {
       name: item.name,
       area: item.area,
       city: item.city,
+      address: item.address,
+      imageUrl: item.imageUrl,
+      imageCredit: item.imageCredit,
+      sourceUrl: item.sourceUrl,
     })),
     products: products.map((item) => ({
       id: item.id,
@@ -17,6 +21,9 @@ export async function GET() {
       name: item.name,
       unit: item.unit,
       category: item.category,
+      imageUrl: item.imageUrl,
+      imageCredit: item.imageCredit,
+      sourceUrl: item.sourceUrl,
     })),
   });
 }

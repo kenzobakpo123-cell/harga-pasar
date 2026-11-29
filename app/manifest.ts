@@ -4,7 +4,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "HargaPasar — harga bahan pokok dari warga",
     short_name: "HargaPasar",
-    description: "Bandingkan harga bahan pokok antarpasar di Jakarta.",
+    description: "Bandingkan harga bahan pokok di 54 pasar tradisional Kota Semarang.",
     lang: "id",
     start_url: "/",
     scope: "/",

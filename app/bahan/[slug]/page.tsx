@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -18,8 +19,8 @@ export async function generateMetadata({
   const detail = await getProductDetail(slug);
   if (!detail) return { title: "Bahan tidak ditemukan" };
   return {
-    title: `Harga ${detail.product.name} di semua pasar`,
-    description: `Bandingkan harga ${detail.product.name} ${detail.product.unit} di enam pasar Jakarta.`,
+    title: `Harga ${detail.product.name} di pasar Semarang`,
+    description: `Bandingkan harga ${detail.product.name} ${detail.product.unit} di pasar tradisional Kota Semarang.`,
   };
 }
 
@@ -60,10 +61,26 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           <span className="eyebrow">{categoryLabels[product.category]} · {product.unit}</span>
           <h1>Harga {product.name.toLowerCase()}.</h1>
           <p>
-            {prices.length} pasar tercatat. Angka di bawah berasal dari laporan yang sudah ditinjau,
-            bukan harga resmi dari pemerintah.
+            {prices.length} titik harga tercatat. Angka awal berasal dari SIHARPA Pemkot Semarang
+            (27 November 2026); laporan warga berikutnya tetap ditinjau admin sebelum tampil.
           </p>
+          {product.sourceUrl ? (
+            <p className="source-line">
+              <a href={product.sourceUrl} target="_blank" rel="noreferrer">Sumber harga: {product.sourceName}</a>
+            </p>
+          ) : null}
         </div>
+        {product.imageUrl ? (
+          <div className="product-detail-photo">
+            <Image src={product.imageUrl} alt={`Foto ${product.name}`} width={160} height={160} />
+            <small>
+              {product.imageCredit}
+              {product.imageSourceUrl ? (
+                <> {" "}<a href={product.imageSourceUrl} target="_blank" rel="noreferrer">· sumber</a></>
+              ) : null}
+            </small>
+          </div>
+        ) : null}
         <Link href="/kirim-harga" className="button">Kirim harga baru →</Link>
       </div>
 
@@ -76,7 +93,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <div className="stat-card">
           <span>Rata-rata</span>
           <strong>{stats.average ? formatPrice(stats.average) : "—"}</strong>
-          <small>dari {prices.length} pasar</small>
+          <small>dari {prices.length} titik harga</small>
         </div>
         <div className="stat-card">
           <span>Termahal</span>
@@ -145,9 +162,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
       <div className="source-note">
         <strong>Cara membaca angka ini.</strong>
         <p>
-          “Termurah” hanya berarti termurah di antara pasar yang sedang dipantau. Satuan berbeda
-          antar-bahan, jadi jangan membandingkan harga beras dengan harga cabai. Konfirmasi warga
-          menandakan ada orang lain yang melihat harga itu masih berlaku.
+          “Termurah” hanya berarti termurah di antara titik harga yang tercatat, bukan jaminan harga
+          di seluruh kota. Satuan berbeda antar-bahan, jadi jangan membandingkan harga beras dengan
+          harga cabai. Konfirmasi warga menandakan ada orang lain yang melihat harga itu masih berlaku.
         </p>
       </div>
     </div>
